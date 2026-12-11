@@ -1,10 +1,10 @@
 # Andrew Bushek · Finance & product portfolio
 
-Five visual walkthroughs of financial tools, from receivables and cash planning to acquisition economics, team budgeting, and shared household spending.
+I build the tools I use to run finance. These walkthroughs cover receivables, cash forecasting, acquisition economics, department budgets, and commission approvals. Two personal projects use the same approach for shared spending and training.
 
 **All figures, accounts, organizations, and people shown are fictional demo data.** This repository contains screenshots and project summaries only.
 
-[AR aging](#ar-aging) · [Cash reporting](#cash-reporting) · [LTV / CAC](#ltv--cac) · [Team planning](#team-planning) · [Household finance](#household-finance) · [Behind the dashboards](#behind-the-dashboards)
+[AR aging](#ar-aging) · [Cash reporting](#cash-reporting) · [LTV / CAC](#ltv--cac) · [Team planning](#team-planning) · [Household finance](#household-finance) · [Commissions](#commissions) · [Training Lab](#training-lab) · [Behind the dashboards](#behind-the-dashboards)
 
 Select any screenshot to see it at full size.
 
@@ -52,6 +52,14 @@ Modeled lifetime value is sensitive to retention, margin, and horizon. It is not
 
 ## Team planning
 
+Finance can lock a version of the annual budget and publish actuals one month at a time. Department heads can see how much they have spent, what is left for the year, and which vendors explain the variance.
+
+[![Product department tracking a locked budget through June, with monthly spending and vendor variances.](screenshots/planning-tracking.png)](screenshots/planning-tracking.png)
+
+In this example, Product spent **$117,100 against a $115,200 budget** through June. Cloud services ran $3,600 over. Payroll and research tools came in under, bringing the net variance to $1,900. Opening a vendor line shows the transactions behind it. Finance controls which months department heads see, and later model imports preserve the locked baseline.
+
+### Building and reviewing the plan
+
 [![Illustrative planning reconstruction showing a compact monthly department-budget grid with fictional payroll, software, and operating-expense allocations, plus Tilde’s assistant icon.](screenshots/planning-departments.jpg)](screenshots/planning-departments.jpg)
 
 **The question:** How can teams review a monthly operating plan while keeping draft changes and accepted values clear?
@@ -66,33 +74,50 @@ Modeled lifetime value is sensitive to retention, margin, and horizon. It is not
 
 **Assistant workflow · Model Context Protocol (MCP)**
 
-The underlying planning app includes an MCP integration that lets an external assistant find budget questions, inspect source cells and draft calculations, reply in the relevant discussion, and propose changes.
+In the planning app, department owners can review vendors and prepaid schedules, compare working and accepted numbers, and submit a budget to Finance with a summary of what changed. Scout, the MCP assistant, can inspect source cells, reply in a discussion, and propose an edit within the owner’s department permissions.
 
 - OAuth separates read, reply, and proposal permissions; retrieved context stays within the question’s authorized budget schedule
 - Proposed edits require the requester’s explicit opt-in, preserve formulas, and remain drafts pending human finance review
 
 Tilde’s icon marks the assistant entry point in this reconstruction. The demo guide is scripted and offline; it does not connect to the original MCP service.
 
-This is an **illustrative reconstruction** of a spreadsheet-first planning workflow, using independently invented data. It is not an exact production replica or a full-model recalculation engine. Cash is a cached synthetic forecast; local review decisions do not automatically change the plan.
+The budget-grid image above is an **illustrative reconstruction** of a spreadsheet-first planning workflow, using independently invented data. It is not an exact production replica or a full-model recalculation engine. Cash is a cached synthetic forecast; local review decisions do not automatically change the plan.
 
 ## Household finance
 
-[![Household finance desktop overview showing shared expenses, a monthly plan, a settlement balance, and an income-based split for a fictional household.](screenshots/household-desktop.png)](screenshots/household-desktop.png)
+**Daños y Gastos** tracks two different questions. What was my share of this month’s spending? And after all our payments and reimbursements, who owes whom?
 
-**The question:** How can two people understand shared spending without turning everyday life into accounting work?
+[![Daños y Gastos monthly view showing a fictional household member’s share, personal expenses and amounts others owe.](screenshots/household-month.png)](screenshots/household-month.png)
 
-- See spending, the remaining monthly plan, and who owes whom together
-- Keep shared expenses, trips, currencies, and split rules connected
-- Distinguish posted expenses from planned items and items needing review
-- Use the same overview on desktop and mobile
+In May, Jamie’s $649.40 total includes $572.40 of shared spending, $32 of personal purchases and $45 of family support. A $28 ticket bought for a friend appears under “Others owe me.” [See the phone view](screenshots/household-month-mobile.png).
 
-**Walkthrough:** Start with the household overview, review recent expenses, and inspect the split behind the settlement balance. Keep upcoming trip costs separate from posted spending so the monthly picture stays clear.
+### How we got here
 
-### Mobile view
+[![Running household balance starting from the last payment, with May expanded to show individual expenses.](screenshots/household-history.png)](screenshots/household-history.png)
 
-<a href="screenshots/household-mobile.png"><img src="screenshots/household-mobile.png" alt="Mobile household-finance overview with responsive navigation, shared-spending cards, recent expenses, and split details; all data is fictional." width="390"></a>
+Jamie owed Alex $385.80 before a $350 payment. The balance dropped to $35.80. Expanding May shows which purchases moved it to $492.20 and how much each person paid versus their share.
 
-The household, merchants, trip, budget, and settlement amounts are entirely fictional.
+### Currency and trips
+
+[![Monthly conversion table with completed and pending exchanges and the weighted peso rate for May.](screenshots/household-fx.png)](screenshots/household-fx.png)
+
+The app divides the pesos actually received by the dollars actually exchanged. In this example, two completed exchanges total 480,000 ARS for $400, giving May a rate of 1,200 ARS per dollar. Open-month expenses follow that rate unless they have a manual override. Closed months retain their saved values. A completed trip brings together its expenses across months and keeps estimates out of its actual total.
+
+### Try the browser demo
+
+The standalone demo lets you edit Alex and Jamie’s shared ledger, try an income split, record an exchange, and explore a weekend trip. The screens above show the current private app with fictional records. [Open the interactive demo](https://andrewbushek.github.io/household-finance-demo/).
+
+## Commissions
+
+[![Commission approval console with a fictional month, totals by status and representative, and the Finance queue.](screenshots/commissions-overview.png)](screenshots/commissions-overview.png)
+
+The month overview shows where each payout stands and what Finance needs to act on. In this example, two deals await approval, one is ready to lock, and one is ready to mark paid. Finance can open the queue inside Claude, review a deal, and confirm an action. Overrides require a reason. Sales runs twice monthly and customer success is reviewed for the full month.
+
+## Training Lab
+
+[![Training Lab Sunday review comparing planned and completed miles with a proposed schedule and a Use this plan button.](screenshots/training-review.png)](screenshots/training-review.png)
+
+The Garmin training app gives me a morning brief and a Sunday review. In this sample week I ran 30 of 32 planned miles. Coach explains the difference and proposes the next seven days. I can accept the proposal or talk it through by voice before changing the calendar. [See the Training Lab walkthrough](https://bushek.ai/training-lab/).
 
 ## Behind the dashboards
 
@@ -113,11 +138,11 @@ QuickBooks · Stripe · HubSpot · Mercury · Gong
 ```
 
 - **Cash matching:** bank receipts scored against open invoices by amount, payer, and timing. Confident matches queue for approval and exceptions go to review. Nothing posts without sign-off.
-- **Commissions:** payouts calculated from CRM and billing data, with twice-monthly approval routing. An earlier version across five comp plans cut processing from five days to same-day.
+- **Commissions:** payouts calculated from CRM and billing data, with separate sales and customer success approval cycles. An earlier version across five comp plans cut processing from five days to same-day.
 - **Multi-entity consolidation:** four source systems roll up across three legal entities into reconciled reporting packs.
 - **Close automation:** recurring entries and reconciliations prepared from the warehouse. Median journal-entry posting went from 11–15 days to 2.
 - **Revenue analytics:** ARR, retention, and cohort views that tie back to source transactions.
-- **Call signals:** sales-call transcripts scored for sentiment and buying signals in dbt, then written back to the CRM.
+- **Call signals:** sales-call transcripts scored for sentiment and buying signals in dbt, then written back to the CRM. The outbound reporting pipeline also labels new replies by intent during its daily refresh.
 
 ---
 
