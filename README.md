@@ -115,9 +115,11 @@ The month overview shows where each payout stands and what Finance needs to act 
 
 ## Training Lab
 
-[![Training Lab Sunday review comparing planned and completed miles with a proposed schedule and a Use this plan button.](screenshots/training-review.png)](screenshots/training-review.png)
+[![Three phone screens showing a 2.8-mile easy run, the Coach options and the seven-day preview.](screenshots/training-index.png)](screenshots/training-index.png)
 
-The Garmin training app gives me a morning brief and a Sunday review. In this sample week I ran 30 of 32 planned miles. Coach explains the difference and proposes the next seven days. I can accept the proposal or talk it through by voice before changing the calendar. [See the Training Lab walkthrough](https://bushek.ai/training-lab/).
+In this sample, Coach suggests a 2.8-mile easy run after a short night of sleep. I can keep the original 4-mile threshold session, lighten it, or move it. Before I decide, I can see that the easier run brings the next seven days from 33.6 to 32.4 miles and leaves the other six days alone.
+
+[Compare a workout swap](screenshots/training-move.png) · [See the Training Lab walkthrough](https://bushek.ai/training-lab/).
 
 ## Behind the dashboards
 
